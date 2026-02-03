@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Forzaza - Pago en Cajero</title>
+    <style>
+        :root{ 
+            --black:#0b0b0b; 
+            --red:#b91c1c; 
+            --green:#16a34a; 
+            --white:#fff; 
+            --muted:#6b7280; 
+            --radius:10px; 
+            --shadow:0 8px 28px rgba(0,0,0,0.06);
+        }
+        body{ 
+            margin:0; 
+            font-family:Inter, Arial, sans-serif; 
+            background:var(--white); 
+            color:var(--black); 
+            display:flex; 
+            justify-content:center; 
+            padding:36px 12px 
+        }
+        .panel{ 
+            width:100%; 
+            max-width:600px; 
+            box-shadow:var(--shadow); 
+            border-radius:12px; 
+            overflow:hidden; 
+            border:1px solid rgba(0,0,0,0.06) 
+        }
+        .topbar{ 
+            background:var(--black); 
+            color:var(--white); 
+            padding:10px 14px; 
+            text-align:center; 
+            font-weight:700 
+        }
+        .content{ padding:18px; text-align:center }
+        .ref{ 
+            background:#fafafa; 
+            padding:16px; 
+            border-radius:8px; 
+            border:1px solid rgba(0,0,0,0.04) 
+        }
+        .actions{ 
+            margin-top:14px; 
+            display:flex; 
+            gap:10px; 
+            justify-content:center; /* botones alineados horizontalmente */
+            flex-wrap:wrap;
+        }
+        .btn{ 
+            padding:10px 14px; 
+            border-radius:8px; 
+            font-weight:700; 
+            cursor:pointer; 
+            border:0; 
+            text-decoration:none; 
+            display:inline-block; 
+        }
+        .btn-primary{ background:var(--green); color:var(--white) }
+        .btn-danger{ background:var(--red); color:var(--white) }
+        .btn-secondary{ background:var(--muted); color:var(--white) }
+        .back{ display:block; margin-top:12px; color:var(--muted); text-decoration:none }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <div class="topbar">Forzaza  👟🌱</div>
+        <div class="content">
+            <h2 style="margin:0 0 8px 0">🏧 Pago en Efectivo / Cajero</h2>
+            <p style="color:var(--muted)">Para completar tu compra de tenis, debes acudir a un cajero o tienda de conveniencia.</p>
+            
+            <div class="ref" style="margin-top:12px;">
+                <h3 style="margin:0 0 6px 0">Referencia de Pago:</h3>
+                <div style="font-size:1.6rem; font-weight:800; margin:6px 0">9988-7766-5544</div>
+                <p style="margin:6px 0">Convenio: FORZAZA-MX</p>
+                <p style="margin:6px 0">Total: <strong>$2,500.00</strong></p>
+            </div>
+
+            <p style="color:var(--muted); margin-top:12px"><em>Este proceso se simula en este sitio. Al dar clic en "Ya deposité", asumiremos que fuiste al cajero.</em></p>
+
+            <!-- Botones en fila -->
+            <div class="actions">
+                <a href="confirmacion.html" class="btn btn-primary">Ya deposité (Simular)</a>
+                <a href="error-pago.html" class="btn btn-danger">Simular Error</a>
+                <a href="metodos.html" class="btn btn-secondary">Cancelar</a>
+            </div>
+
+            <a class="back" href="metodos.html">← Volver</a>
+        </div>
+    </div>
+</body>
+</html>

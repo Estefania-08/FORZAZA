@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Seguimiento de Pedidos - FORZAZA 🌿</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Iconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('../assets/img/banner.png') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 2rem 1rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: bold;
+      color: #28a745;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      background: #28a745;
+      color: #fff;
+    }
+
+    /* Contenido principal */
+    .main-content {
+      margin-left: 260px;
+      padding: 2rem;
+    }
+
+    .admin-header h1 {
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+
+    /* Tarjetas */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      color: #fff;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #28a745;
+    }
+
+    /* Tabla */
+    .tabla-admin {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-top: 2rem;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .tabla-admin h2 {
+      color: #28a745;
+      margin-bottom: 1rem;
+    }
+
+    .tabla-admin table {
+      width: 100%;
+      color: #fff;
+      margin-top: 1rem;
+    }
+
+    .tabla-admin table th {
+      background: #28a745;
+      padding: 10px;
+    }
+
+    .tabla-admin table td {
+      padding: 10px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Botones */
+    .btn-agregar {
+      background: #28a745;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-agregar:hover {
+      background: #218838;
+    }
+
+    .btn-editar {
+      background: #28a745;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    input {
+      border-radius: 10px;
+      padding: 8px;
+      border: none;
+      outline: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>FORZAZA 🌿</h2>
+    <nav>
+      <a href="usuariomenu.html">🏠 Inicio</a>
+      <a href="miscompras.html">🛍️ Mis Compras</a>
+      <a href="metodopago.html">💳 Métodos de Pago</a>
+      <a href="#" class="active">📦 Seguimiento</a>
+      <a href="#">📩 Soporte</a>
+      <a href="../index.html">🚪 Cerrar sesión</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="admin-header">
+      <h1>Seguimiento de Pedidos</h1>
+    </header>
+    <!-- Tarjetas resumen -->
+    <section class="cards">
+      <div class="card"><h3>Pedidos Activos</h3><p>3</p></div>
+      <div class="card"><h3>Entregados</h3><p>12</p></div>
+      <div class="card"><h3>Cancelados</h3><p>2</p></div>
+      <div class="card"><h3>Último Movimiento</h3><p>24/10/2025</p></div>
+    </section>
+
+    <!-- Buscador -->
+    <div style="text-align:center; margin: 20px 0;">
+      <input 
+        type="text" 
+        id="buscarPedido" 
+        placeholder="🔍 Buscar por ID o producto..." 
+        style="
+          width:50%;
+          padding:10px;
+          border-radius:10px;
+          border:none;
+          outline:none;
+          background:rgba(255,255,255,0.15);
+          color:#fff;
+          backdrop-filter:blur(4px);
+        ">
+    </div>
+
+    <!-- Tabla de seguimiento -->
+    <section class="tabla-admin">
+      <div class="titulo-tabla" style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>🚚 Estado de mis Pedidos</h2>
+        <button class="btn-agregar" onclick="descargarSeguimiento()">⬇️ Descargar PDF</button>
+      </div>
+
+      <table id="tabla-seguimiento">
+        <thead>
+          <tr>
+            <th>ID Pedido</th>
+            <th>Producto</th>
+            <th>Fecha de Compra</th>
+            <th>Estado</th>
+            <th>Última Actualización</th>
+            <th>Ubicación Actual</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>#S001</td>
+            <td>Nike Air Force 1 Low</td>
+            <td>22/10/2025</td>
+            <td>🚚 En tránsito</td>
+            <td>24/10/2025</td>
+            <td>Centro de distribución CDMX</td>
+            <td><button class="btn-editar">👁️</button></td>
+          </tr>
+
+          <tr>
+            <td>#S002</td>
+            <td>Nike Jordan 1'07 Mid</td>
+            <td>20/10/2025</td>
+            <td>📦 En preparación</td>
+            <td>23/10/2025</td>
+            <td>Almacén Guadalajara</td>
+            <td><button class="btn-editar">👁️</button></td>
+          </tr>
+
+          <tr>
+            <td>#S003</td>
+            <td>Nike SB Dunk Low Pro x Limosine</td>
+            <td>18/10/2025</td>
+            <td>✅ Entregado</td>
+            <td>21/10/2025</td>
+            <td>Domicilio del cliente</td>
+            <td><button class="btn-editar">👁️</button></td>
+          </tr>
+
+          <tr>
+            <td>#S004</td>
+            <td>Nike Air Max Correlate</td>
+            <td>15/10/2025</td>
+            <td>✅ Entregado</td>
+            <td>18/10/2025</td>
+            <td>Domicilio del cliente</td>
+            <td><button class="btn-editar">👁️</button></td>
+          </tr>
+
+          <tr>
+            <td>#S005</td>
+            <td>Nike Air Low Black and Flint Gray</td>
+            <td>13/10/2025</td>
+            <td>❌ Cancelado</td>
+            <td>14/10/2025</td>
+            <td>Centro de devolución</td>
+            <td><button class="btn-editar">👁️</button></td>
+          </tr>
+
+          <tr>
+            <td>#S006</td>
+            <td>Nike Jordan 1 High Pro Green</td>
+            <td>10/10/2025</td>
+            <td>🚚 En tránsito</td>
+            <td>24/10/2025</td>
+            <td>En ruta hacia León</td>
+            <td><button class="btn-editar">👁️</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+        <script>
+      // Buscar pedido
+      document.getElementById('buscarPedido').addEventListener('keyup', function () {
+        const filtro = this.value.toLowerCase();
+        const filas = document.querySelectorAll('#tabla-seguimiento tbody tr');
+
+        filas.forEach(fila => {
+          const texto = fila.innerText.toLowerCase();
+          fila.style.display = texto.includes(filtro) ? '' : 'none';
+        });
+      });
+
+      // Ver detalles
+      function verDetalle() {
+        alert('📦 Detalle del pedido:\nNúmero de guía, estado, historial y ubicación actual.');
+      }
+
+      // Descargar PDF
+      function descargarSeguimiento() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.setFontSize(18);
+        doc.text("Seguimiento de Pedidos - FORZAZA", 14, 20);
+
+        doc.setFontSize(12);
+        doc.text("Fecha de generación: " + new Date().toLocaleDateString(), 14, 30);
+
+        doc.autoTable({
+          startY: 40,
+          html: '#tabla-seguimiento',
+          headStyles: { fillColor: [40, 167, 69] }, // Verde FORZAZA
+          theme: 'striped'
+        });
+
+        doc.save('Seguimiento_FORZAZA.pdf');
+      }
+    </script>
+
+  </main>
+</body>
+</html>

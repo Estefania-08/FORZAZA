@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Forzaza - Micropago</title>
+    <style>
+        :root{ 
+            --black:#0b0b0b; 
+            --red:#b91c1c; 
+            --green:#16a34a; 
+            --white:#fff; 
+            --muted:#6b7280; 
+            --radius:10px; 
+            --shadow:0 8px 28px rgba(0,0,0,0.06);
+        }
+        body{ 
+            margin:0; 
+            font-family:Inter, Arial, sans-serif; 
+            background:var(--white); 
+            color:var(--black); 
+            display:flex; 
+            justify-content:center; 
+            padding:36px 12px 
+        }
+        .panel{ 
+            width:100%; 
+            max-width:520px; 
+            box-shadow:var(--shadow); 
+            border-radius:12px; 
+            overflow:hidden; 
+            border:1px solid rgba(0,0,0,0.06) 
+        }
+        .topbar{ 
+            background:var(--black); 
+            color:var(--white); 
+            padding:10px 14px; 
+            text-align:center; 
+            font-weight:700 
+        }
+        .content{ padding:18px; text-align:center }
+        .actions{ 
+            margin-top:18px; 
+            display:flex; 
+            gap:10px; 
+            justify-content:center; 
+            flex-wrap:wrap;
+        }
+        .btn{ 
+            padding:10px 14px; 
+            border-radius:8px; 
+            font-weight:700; 
+            cursor:pointer; 
+            border:0; 
+            text-decoration:none; 
+            display:inline-block; 
+        }
+        .btn-primary{ background:var(--green); color:var(--white) }
+        .btn-success{ background:var(--green); color:var(--white) }
+        .btn-danger{ background:var(--red); color:var(--white) }
+        .btn-secondary{ background:var(--muted); color:var(--white) }
+        .info{ color:var(--muted); margin-top:12px; font-size:0.9rem }
+        .back{ display:block; margin-top:12px; color:var(--muted); text-decoration:none }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <div class="topbar">Forzaza  👟🌱</div>
+        <div class="content">
+            <h2 style="margin:0 0 8px 0">💸 Micropago</h2>
+            <p class="info">Actividad 2 — “Flujo de micropago”</p>
+            
+            <!-- Justificación -->
+            <p style="margin:0 0 12px 0; color:var(--muted)">
+                ¿Quieres darle un toque único a tus tenis?  
+                Con un micropago puedes elegir <strong>agujetas de otro color</strong> para personalizar tu compra.  
+                Solo $10 o $20 MXN (simulado).
+            </p>
+
+            <!-- Botones en fila -->
+            <div class="actions">
+                <a href="pago-monedero.html" class="btn btn-primary">Apóyanos con $10</a>
+                <a href="pago-monedero.html" class="btn btn-primary">Apóyanos con $20</a>
+                <a href="confirmacion.html" class="btn btn-success">Confirmar Apoyo</a>
+                <a href="error-pago.html" class="btn btn-danger">Simular Error</a>
+                <a href="metodos.html" class="btn btn-secondary">Cancelar</a>
+            </div>
+
+            <a class="back" href="index.html">← Volver al inicio</a>
+        </div>
+    </div>
+</body>
+</html>

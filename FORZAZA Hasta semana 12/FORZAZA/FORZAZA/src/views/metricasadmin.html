@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Métricas del Sitio - FORZAZA 🌿</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Iconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('../assets/img/che.png') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 2rem 1rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: bold;
+      color: #28a745;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      background: #28a745;
+      color: #fff;
+    }
+
+    /* Contenido principal */
+    .main-content {
+      margin-left: 260px;
+      padding: 2rem;
+    }
+
+    .admin-header h1 {
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+
+    .btn-sesion {
+      background: #555;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Tarjetas */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      color: #fff;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #28a745;
+    }
+
+    /* Tarjeta especial de clicks */
+    .card-clicks {
+      background: rgba(0,0,0,0.65);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      transition: .3s;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-clicks:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .clicks-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #28a745;
+    }
+
+    /* Tablas */
+    .tabla-admin {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-top: 2rem;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .tabla-admin h2 {
+      color: #28a745;
+      margin-bottom: 1rem;
+    }
+
+    .tabla-admin table {
+      width: 100%;
+      color: #fff;
+      margin-top: 1rem;
+    }
+
+    .tabla-admin table th {
+      background: #28a745;
+      padding: 10px;
+    }
+
+    .tabla-admin table td {
+      padding: 10px;
+      background: rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>FORZAZA 🌿</h2>
+    <nav>
+      <a href="admin.html">📊 Dashboard</a>
+      <a href="tenisadmin.html">👟 Productos</a>
+      <a href="ventasadmin.html">🛍️ Ventas</a>
+      <a href="clientesadmin.html">👥 Clientes</a>
+      <a href="metricasadmin.html" class="active">📈 Métricas</a>
+      <a href="configuracionadmin.html">⚙️ Configuración</a>
+    </nav>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <header class="admin-header">
+      <h1>📈 Métricas del Sitio Web</h1>
+      <div class="admin-actions">
+        <a href="../index.html" style="text-decoration:none; color: inherit;">
+          <button class="btn-sesion">Cerrar Sesión</button>
+        </a>
+      </div>
+    </header>
+
+    <!-- Tarjetas informativas -->
+    <section class="cards">
+      <div class="card">
+        <h3>👥 Visitantes Totales</h3>
+        <p id="visitas-totales">12,540</p>
+      </div>
+
+      <div class="card">
+        <h3>📱 Usuarios en Móvil</h3>
+        <p id="usuarios-movil">68%</p>
+      </div>
+
+      <div class="card">
+        <h3>💻 Usuarios en Escritorio</h3>
+        <p id="usuarios-pc">29%</p>
+      </div>
+
+      <div class="card">
+        <h3>🕒 Hora Pico</h3>
+        <p id="hora-pico">8:00 p.m.</p>
+      </div>
+
+      <!-- Tarjeta especial -->
+      <div class="card-clicks">
+        <h3>🖱️ Clics en la Página (Hoy)</h3>
+        <p class="clicks-number" id="clicks-dia">0</p>
+        <small>Actualizado en tiempo real</small>
+      </div>
+    </section>
+
+    <!-- Tabla de ubicaciones -->
+    <section class="tabla-admin">
+      <h2>🌍 Ubicaciones con Más Visitas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>País</th>
+            <th>Ciudad</th>
+            <th>Visitantes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>México</td><td>CDMX</td><td>4,320</td></tr>
+          <tr><td>Argentina</td><td>Buenos Aires</td><td>2,110</td></tr>
+          <tr><td>Colombia</td><td>Bogotá</td><td>1,980</td></tr>
+          <tr><td>España</td><td>Madrid</td><td>1,620</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Tabla de horarios -->
+    <section class="tabla-admin">
+      <h2>🗓️ Horarios con Mayor Actividad</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Franja Horaria</th>
+            <th>Promedio de Visitas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>09:00 a.m. – 12:00 p.m.</td><td>350</td></tr>
+          <tr><td>01:00 p.m. – 04:00 p.m.</td><td>420</td></tr>
+          <tr><td>07:00 p.m. – 10:00 p.m.</td><td><b>650 (hora pico)</b></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Tabla de dispositivos -->
+    <section class="tabla-admin">
+      <h2>📱 Dispositivos Utilizados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dispositivo</th>
+            <th>Porcentaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Móvil</td><td>68%</td></tr>
+          <tr><td>Escritorio</td><td>29%</td></tr>
+          <tr><td>Tablet</td><td>3%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+</body>
+</html>

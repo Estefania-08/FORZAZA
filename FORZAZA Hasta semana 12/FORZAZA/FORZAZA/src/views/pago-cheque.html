@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Forzaza - E-Cheque</title>
+    <style>
+        :root{ 
+            --black:#0b0b0b; 
+            --red:#b91c1c; 
+            --green:#16a34a; 
+            --white:#fff; 
+            --muted:#6b7280; 
+            --radius:10px; 
+            --shadow:0 8px 28px rgba(0,0,0,0.06);
+        }
+        body{ 
+            margin:0; 
+            font-family:Inter, Arial, sans-serif; 
+            background:var(--white); 
+            color:var(--black); 
+            display:flex; 
+            justify-content:center; 
+            padding:30px 12px 
+        }
+        .panel{ 
+            width:100%; 
+            max-width:760px; 
+            box-shadow:var(--shadow); 
+            border-radius:12px; 
+            overflow:hidden; 
+            border:1px solid rgba(0,0,0,0.06) 
+        }
+        .topbar{ 
+            background:var(--black); 
+            color:var(--white); 
+            padding:10px 14px; 
+            text-align:center; 
+            font-weight:700 
+        }
+        .content{ padding:18px }
+        .card{ 
+            border:1px solid rgba(0,0,0,0.06); 
+            padding:16px; 
+            border-radius:8px; 
+            background:#fff 
+        }
+        .actions{ 
+            margin-top:14px; 
+            display:flex; 
+            gap:10px; 
+            justify-content:center; /* botones alineados horizontalmente */
+            flex-wrap:wrap;
+        }
+        .btn{ 
+            padding:10px 14px; 
+            border-radius:8px; 
+            font-weight:700; 
+            cursor:pointer; 
+            border:0; 
+            text-decoration:none; 
+            display:inline-block; 
+        }
+        .btn-primary{ background:var(--green); color:var(--white) }
+        .btn-danger{ background:var(--red); color:var(--white) }
+        .btn-secondary{ background:var(--muted); color:var(--white) }
+        .back{ display:block; margin-top:12px; color:var(--muted); text-decoration:none }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <div class="topbar">Forzaza  👟🌱</div>
+        <div class="content">
+            <h2 style="margin:0 0 8px 0">📄 Emisión de Cheque Electrónico</h2>
+            <p style="color:var(--muted)">Uso exclusivo para distribuidores o compras mayoristas de tenis.</p>
+            
+            <div class="card" style="margin-top:8px;">
+                <p><strong>Beneficiario:</strong> TIENDAS FORZAZA S.A. DE C.V.</p>
+                <p><strong>Monto:</strong> $2,500.00 MXN</p>
+                <label>Número de Cheque:</label>
+                <input type="text" value="CHK-909090" readonly style="background:#f3f3f3; border:1px solid rgba(0,0,0,0.06); padding:8px; border-radius:6px; width:100%"><br><br>
+                <label>Fecha de emisión:</label>
+                <input type="date" style="padding:8px; border-radius:6px; border:1px solid rgba(0,0,0,0.06)">
+            </div>
+
+            <!-- Botones en fila -->
+            <div class="actions">
+                <a href="confirmacion.html" class="btn btn-primary">Emitir Cheque Digital</a>
+                <a href="error-pago.html" class="btn btn-danger">Simular Error</a>
+                <a href="metodos.html" class="btn btn-secondary">Cancelar</a>
+            </div>
+
+            <a class="back" href="metodos.html">← Volver</a>
+        </div>
+    </div>
+</body>
+</html>

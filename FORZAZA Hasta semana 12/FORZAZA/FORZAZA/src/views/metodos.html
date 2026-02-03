@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Forzaza - Elegir Método de Pago</title>
+    <style>
+        :root{
+            --black:#0b0b0b;
+            --red:#b91c1c;
+            --green:#16a34a;
+            --white:#ffffff;
+            --muted:#6b7280;
+            --shadow: 0 8px 28px rgba(0,0,0,0.08);
+            --radius:10px;
+        }
+
+        html,body{height:100%;}
+        body { margin:0; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; background:var(--white); color:var(--black); display:flex; align-items:flex-start; justify-content:center; padding:36px 18px; }
+
+        .panel{ width:100%; max-width:1100px; background:var(--white); border-radius:12px; padding:0 0 28px 0; box-shadow:var(--shadow); border:1px solid rgba(0,0,0,0.06); }
+
+        .topbar{ background:var(--black); color:var(--white); padding:10px 18px; border-top-left-radius:12px; border-top-right-radius:12px; font-weight:700; text-align:center }
+        .topbar small{ color:rgba(255,255,255,0.85); font-weight:600 }
+
+        .content{ padding:22px 28px }
+        .header{display:flex; align-items:center; justify-content:space-between; gap:16px}
+        .brand{display:flex; align-items:center; gap:12px}
+        .brand h1{margin:0; color:var(--black); font-size:1.4rem; font-weight:800}
+        .summary{ text-align:right; color:var(--muted); }
+        .summary strong{display:block; color:var(--black); font-size:1.05rem}
+
+        h2{margin:16px 0 6px 0; color:var(--black); font-weight:700}
+
+        .contenedor-metodos{ display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:14px }
+
+        /* Ajustes para uniformidad y orden */
+        .tarjeta-metodo{ 
+            background:var(--white); 
+            border-radius:10px; 
+            padding:16px; 
+            box-shadow:var(--shadow); 
+            border:1px solid rgba(0,0,0,0.04); 
+            cursor:pointer; 
+            transition:transform .16s ease, box-shadow .16s ease;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+            min-height:220px; /* altura mínima uniforme */
+        }
+        .tarjeta-metodo:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.08); background-color: #ddffdd;}
+        .tarjeta-metodo h3{ margin:0 0 8px 0 }
+        .tarjeta-metodo p{ margin:0; color:var(--muted) }
+
+        .actions{ 
+            margin-top:auto; 
+            display:flex; 
+            gap:10px; 
+            justify-content:center; /* botones centrados */
+        }
+        .btn{ padding:10px 12px; border-radius:8px; text-decoration:none; font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; justify-content:center; border:0; cursor:pointer }
+        .btn-primary{ background:var(--green); color:var(--white); border:1px solid rgba(0,0,0,0.04) }
+        .btn-success{ background:var(--green); color:var(--white) }
+        .btn-outline{ background:transparent; border:1px solid rgba(0,0,0,0.08); color:var(--black) }
+
+        .saldo{ margin-top:8px; color:var(--muted); font-size:0.95rem }
+        .saldo strong{ color:var(--black); font-size:1rem; display:inline-block; margin-left:6px }
+
+        .footer{ margin-top:20px; display:flex; justify-content:space-between; align-items:center; padding:0 28px }
+        .link-back{ color:var(--black); text-decoration:none }
+
+        @media (max-width:560px){ .header{flex-direction:column; align-items:flex-start} .summary{ text-align:left }}
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <div class="topbar">Forzaza  👟🌱</div>
+        <div class="content">
+        <div class="header">
+            <div class="brand">
+                <h1>Forzaza</h1>
+                <div style="font-size:0.92rem; color:var(--muted)"></div>
+            </div>
+            <div class="summary">
+                <div style="font-size:0.86rem">Total a pagar (simulado)</div>
+                <strong id="totalPago">$2,500.00 MXN</strong>
+            </div>
+        </div>
+
+        <h2>Selecciona tu método de pago</h2>
+        <p style="margin:0 0 8px 0; color:var(--muted)">Selecciona la opción que prefieras para completar tu compra.</p>
+
+        <p id="seleccionado" style="margin-top:10px">Has seleccionado: <em>Ninguno</em></p>
+
+        <div class="contenedor-metodos">
+            <div class="tarjeta-metodo" onclick="seleccionar('Tarjeta de Crédito/Débito')">
+                <h3>💳 Tarjeta</h3>
+                <p>Visa, MasterCard, Amex</p>
+                <div class="actions">
+                    <a href="pago-tarjeta.html" class="btn btn-primary">Pagar con Tarjeta</a>
+                    <a href="pago-tarjeta.html" class="btn btn-outline">Ver detalles</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-metodo" id="monedero" onclick="seleccionar('Monedero Digital')">
+                <h3>📱 Monedero</h3>
+                <p>Saldo Forzaza / PayPal</p>
+                <div class="saldo">Saldo disponible: <strong id="saldoVal">$1,200.00 MXN</strong> <span style="color:var(--muted); font-size:0.86rem">(simulado)</span></div>
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="usarSaldo(event)">Usar saldo</button>
+                    <button class="btn btn-outline" onclick="agregarSaldo(event)">Agregar saldo (mock)</button>
+                </div>
+            </div>
+
+            <div class="tarjeta-metodo" onclick="seleccionar('Cheque Electrónico')">
+                <h3>📄 E-Cheque</h3>
+                <p>Pago empresarial</p>
+                <div class="actions">
+                    <a href="pago-cheque.html" class="btn btn-primary">Emitir Cheque</a>
+                    <a href="pago-cheque.html" class="btn btn-outline">Instrucciones</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-metodo" onclick="seleccionar('Depósito en Cajero')">
+                <h3>🏧 Cajero / Efectivo</h3>
+                <p>OXXO / BBVA</p>
+                <div class="actions">
+                    <a href="pago-cajero.html" class="btn btn-primary">Ver Instrucciones</a>
+                    <a href="pago-cajero.html" class="btn btn-outline">Imprimir</a>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="footer">
+            <a class="link-back" href="carrito.html">← Volver al carrito</a>
+            <div style="color:var(--muted); font-size:0.9rem">¿Necesitas ayuda? contacto@forzaza.example</div>
+        </div>
+    </div>
+
+    <script>
+        // Estado simulado
+        let saldo = 1200.00; // MXN (simulado)
+        const total = 2500.00;
+
+        function formatMXN(n){
+            return n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+        }
+
+        function actualizarSaldo(){
+            document.getElementById('saldoVal').textContent = formatMXN(saldo);
+        }
+
+        function seleccionar(metodo){
+            document.getElementById('seleccionado').innerHTML = "Has seleccionado: <strong>" + metodo + "</strong>";
+        }
+
+               function usarSaldo(ev){
+            ev.stopPropagation(); // evitar disparar el onclick del card
+            if(saldo <= 0){
+                alert('Saldo insuficiente. Agrega saldo para usar esta opción.');
+                return;
+            }
+
+            if(saldo >= total){
+                // Simulamos pago completo con saldo
+                alert('Pago completado usando saldo disponible. Redirigiendo a confirmación (simulado).');
+                window.location.href = 'confirmacion.html';
+            } else {
+                // Simular uso parcial y redirigir a la página de pago para completar
+                const restante = (total - saldo).toFixed(2);
+                const usar = confirm('Tu saldo es ' + formatMXN(saldo) + ". ¿Deseas usarlo y pagar el resto (" + formatMXN(Number(restante)) + ") con otro método? (simulado)");
+                if(usar){
+                    // En un flujo real, aquí crearíamos una orden parcial. Para mock: reducir saldo a 0 y llevar al checkout general.
+                    saldo = 0;
+                    actualizarSaldo();
+                    window.location.href = 'pago-monedero.html';
+                }
+            }
+        }
+
+        function agregarSaldo(ev){
+            ev.stopPropagation();
+            // Mock: sumar $500
+            saldo = Number((saldo + 500).toFixed(2));
+            actualizarSaldo();
+            alert('Se ha agregado $500.00 MXN (mock). Nuevo saldo: ' + formatMXN(saldo));
+        }
+
+        // Inicializar vista
+        actualizarSaldo();
+    </script>
+</body>
+</html>

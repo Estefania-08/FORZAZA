@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Métodos de Pago - FORZAZA 🌿</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Iconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('../assets/img/banner.png') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 2rem 1rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: bold;
+      color: #28a745;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      background: #28a745;
+      color: #fff;
+    }
+
+    /* Contenido principal */
+    .main-content {
+      margin-left: 260px;
+      padding: 2rem;
+    }
+
+    .admin-header h1 {
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+
+    /* Tarjetas */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      color: #fff;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #28a745;
+    }
+
+    /* Contenedores principales */
+    .tabla-admin {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-top: 2rem;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .tabla-admin h2 {
+      color: #28a745;
+      margin-bottom: 1rem;
+    }
+
+    /* Botones */
+    .btn-agregar {
+      background: #28a745;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-agregar:hover {
+      background: #218838;
+    }
+
+    .btn-sesion {
+      background: #555;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Inputs */
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    /* Opciones de tiendas */
+    .store-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .store-option {
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+    }
+
+    .store-option:hover {
+      border-color: #28a745;
+      background: rgba(40,167,69,0.15);
+    }
+
+    .store-option.selected {
+      border-color: #28a745;
+      background: rgba(40,167,69,0.25);
+    }
+
+    .store-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>FORZAZA 🌿</h2>
+    <nav>
+      <a href="usuariomenu.html">🏠 Inicio</a>
+      <a href="miscompras.html">🛍️ Mis Compras</a>
+      <a href="#" class="active">💳 Métodos de Pago</a>
+      <a href="seguimiento.html">📦 Seguimiento</a>
+
+      <a href="#">📩 Soporte</a>
+      <a href="../index.html">🚪 Cerrar sesión</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="admin-header">
+      <h1>Métodos de Pago</h1>
+    </header>
+    <!-- Tarjetas superiores -->
+    <section class="cards">
+      <div class="card"><h3>Tarjetas Registradas</h3><p>2</p></div>
+      <div class="card"><h3>Último Pago</h3><p>$180 - 20/10/2025</p></div>
+      <div class="card"><h3>Método Principal</h3><p>Visa terminación 4512</p></div>
+      <div class="card"><h3>Pagos Recurrentes</h3><p>Activo ✅</p></div>
+    </section>
+
+    <!-- Selección de métodos de pago -->
+    <section class="tabla-admin" style="margin-top:20px;">
+      <h2>💰 Formas de Pago Disponibles</h2>
+
+      <div style="display:flex; flex-direction:column; gap:15px; max-width:700px; margin:auto;">
+        <button class="btn-agregar" onclick="mostrarTarjetas()">💳 Pago con Tarjeta</button>
+        <button class="btn-agregar" onclick="mostrarMonedero()">👛 Pago con Monedero Digital</button>
+        <button class="btn-agregar" onclick="mostrarTransferencia()">🏦 Pago con E-Cheque</button>
+        <button class="btn-agregar" onclick="mostrarCajero()">🏧 Pago en Cajero</button>
+      </div>
+    </section>
+
+    <!-- Tarjetas guardadas -->
+    <section class="tabla-admin" id="tarjetas-guardadas">
+      <h2>💳 Mis Tarjetas Guardadas</h2>
+      <button class="btn-agregar" onclick="mostrarFormulario()">+ Agregar Tarjeta</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Titular</th>
+            <th>Número</th>
+            <th>Expiración</th>
+            <th>Predeterminada</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>💳 Visa</td>
+            <td>Diego Noriega</td>
+            <td>**** **** **** 4512</td>
+            <td>06/27</td>
+            <td>✅ Sí</td>
+            <td>
+              <button class="btn-agregar" style="padding:5px 10px;">✏️</button>
+              <button class="btn-sesion" style="padding:5px 10px;">🗑️</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>💳 Mastercard</td>
+            <td>Diego Noriega</td>
+            <td>**** **** **** 9921</td>
+            <td>11/25</td>
+            <td>❌ No</td>
+            <td>
+              <button class="btn-agregar" style="padding:5px 10px;">✏️</button>
+              <button class="btn-sesion" style="padding:5px 10px;">🗑️</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Formulario para agregar tarjeta -->
+    <section class="tabla-admin" id="formulario-tarjeta" style="display:none; margin-top:30px;">
+      <h2>➕ Registrar Nueva Tarjeta</h2>
+
+      <form id="formTarjeta" style="max-width:600px; margin:auto; text-align:left;">
+        <label><strong>Nombre del titular:</strong></label>
+        <input type="text" id="titular" required>
+
+        <label><strong>Número de tarjeta:</strong></label>
+        <input type="text" id="numero" maxlength="19" required>
+
+        <label><strong>Fecha de expiración:</strong></label>
+        <input type="month" id="expiracion" required>
+
+        <label><strong>Código CVV:</strong></label>
+        <input type="password" id="cvv" maxlength="4" required>
+
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+          <input type="checkbox" id="predeterminada"> Establecer como método principal
+        </label>
+
+        <div style="display:flex;justify-content:space-between;margin-top:20px;">
+          <button type="submit" class="btn-agregar">💾 Guardar</button>
+          <button type="button" class="btn-sesion" onclick="cancelarFormulario()">Cancelar</button>
+        </div>
+      </form>
+    </section>
+    <!-- SECCIÓN: Monedero digital -->
+    <section class="tabla-admin" id="monedero" style="display:none; margin-top:30px;">
+      <h2>👛 Pago con Monedero Digital</h2>
+
+      <p style="text-align:center; font-size:1.2rem;">
+        Saldo disponible: <strong style="color:#28a745;">$500 MXN</strong>
+      </p>
+
+    </section>
+
+    <!-- SECCIÓN: Transferencia Bancaria -->
+    <section class="tabla-admin" id="transferencia" style="display:none; margin-top:30px;">
+      <h2>🏦 Pago con E-Cheque</h2>
+
+      <div class="payment-instructions" style="background:rgba(255,255,255,0.1); color:#fff; border-left:4px solid #28a745;">
+       <p><strong>Beneficiario:</strong> TIENDAS FORZAZA S.A. DE C.V.</p>
+                <p><strong>Monto:</strong> $2,500.00 MXN</p>
+                <label>Número de Cheque:</label>
+                <input type="text" value="CHK-909090" readonly style="background:#f3f3f3; border:1px solid rgba(0,0,0,0.06); padding:8px; border-radius:6px; width:100%"><br><br>
+                <label>Fecha de emisión:</label>
+                <input type="date" style="padding:8px; border-radius:6px; border:1px solid rgba(0,0,0,0.06)">
+      </div>
+
+      <div class="bank-details" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.2); color:#fff;">
+        <h4 style="color:#28a745;">📊 Datos Bancarios:</h4>
+        <p><strong>Banco:</strong> BBVA</p>
+        <p><strong>Beneficiario:</strong> FORZAZA STORE S.A. DE C.V.</p>
+        <p><strong>CLABE:</strong> 012 180 00123456789 1</p>
+        <p><strong>Cuenta:</strong> 1234 5678 9012 3456</p>
+        <p><strong>RFC:</strong> FZA250301ABC</p>
+        <p><strong>Concepto:</strong> PEDIDO <span id="transferReference">#FZA-0000</span></p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Pago en Efectivo -->
+    <section class="tabla-admin" id="efectivo" style="display:none; margin-top:30px;">
+      <h2>💵 Pago en Efectivo</h2>
+
+      <div class="payment-instructions" style="background:rgba(255,255,255,0.1); color:#fff; border-left:4px solid #28a745;">
+        <h4 style="color:#28a745;">📋 Instrucciones:</h4>
+        <p>1. Selecciona la tienda donde realizarás el pago.</p>
+        <p>2. Genera tu código de referencia.</p>
+        <p>3. Acude a la tienda seleccionada con el código.</p>
+        <p>4. Realiza el pago en efectivo.</p>
+        <p>5. Guarda tu comprobante.</p>
+      </div>
+
+      <div class="reference-code" style="
+        background:rgba(255,255,255,0.05);
+        border:1px solid rgba(255,255,255,0.2);
+        color:#28a745;
+        padding:15px;
+        border-radius:8px;
+        font-size:1.2rem;
+        text-align:center;
+        margin:20px 0;">
+        Código de referencia: <span id="cashReference">FZA-EF-0000</span>
+      </div>
+
+      <h4 style="text-align:center; margin:20px 0 10px 0;">🏪 Selecciona una tienda:</h4>
+
+      <div class="store-options">
+        <div class="store-option" onclick="selectStore(this, 'oxxo')">
+          <div class="store-icon">🏪</div>
+          <strong>OXXO</strong>
+          <p style="font-size:0.8rem;">Comisión: $10 MXN</p>
+        </div>
+
+        <div class="store-option" onclick="selectStore(this, 'seven')">
+          <div class="store-icon">🏪</div>
+          <strong>7-Eleven</strong>
+          <p style="font-size:0.8rem;">Comisión: $12 MXN</p>
+        </div>
+
+        <div class="store-option" onclick="selectStore(this, 'farmacia')">
+          <div class="store-icon">💊</div>
+          <strong>Farmacias Guadalajara</strong>
+          <p style="font-size:0.8rem;">Comisión: $8 MXN</p>
+        </div>
+
+        <div class="store-option" onclick="selectStore(this, 'soriana')">
+          <div class="store-icon">🛒</div>
+          <strong>Soriana</strong>
+          <p style="font-size:0.8rem;">Comisión: $15 MXN</p>
+        </div>
+      </div>
+
+      <div style="max-width:600px; margin:20px auto; text-align:center;">
+        <label><strong>Monto a pagar:</strong></label>
+        <input type="text" id="montoEfectivo" value="$148.00" readonly
+          style="text-align:center; font-weight:bold; font-size:1.2rem;">
+
+        <div style="margin-top:20px;">
+          <button class="btn-agregar"
+            onclick="alert('Código generado: ' + document.getElementById('cashReference').textContent);">
+            🖨️ Generar Código
+          </button>
+
+          <button class="btn-agregar" style="background:#4CAF50;"
+            onclick="alert('Pago registrado ✔️\nTu pedido se procesará al confirmar el pago.');">
+            ✅ Confirmar Pago
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: Cheque electrónico -->
+    <section class="tabla-admin" id="cheque" style="display:none; margin-top:30px;">
+      <h2>📄 Transferencia Electrónica</h2>
+
+      <ul style="max-width:600px; margin:auto; margin-bottom:20px;">
+        <li>✔ Pago formal con respaldo digital</li>
+        <li>✔ Rastreable y verificable</li>
+        <li>✔ No es un cheque físico</li>
+        <li>✔ Ideal para empresas</li>
+      </ul>
+
+      <form style="max-width:600px; margin:auto;">
+        <label>Número de cheque:</label>
+        <input type="text" id="numCheque" required>
+
+        <label>Monto:</label>
+        <input type="number" id="montoCheque" required>
+
+        <label>Banco:</label>
+        <input type="text" id="bancoCheque" required>
+
+        <button class="btn-agregar" style="margin-top:15px;"
+          onclick="alert('Cheque electrónico enviado ✔️'); return false;">
+          Enviar
+        </button>
+      </form>
+    </section>
+
+    <!-- SECCIÓN: Pago desde cajero -->
+    <section class="tabla-admin" id="cajero" style="display:none; margin-top:30px;">
+      <h2>🏧 Pago en Cajero</h2>
+
+      <p style="text-align:center;">Sigue las instrucciones:</p>
+
+      <ol style="max-width:600px; margin:auto;">
+        <li>Ve a un cajero autorizado.</li>
+        <li>Selecciona "Pago de servicios".</li>
+        <li>Ingresa el código de empresa: <strong>84293</strong></li>
+        <li>Ingresa tu referencia: <strong>GENERADA AUTOMÁTICAMENTE</strong></li>
+        <li>Realiza el depósito y guarda tu comprobante.</li>
+      </ol>
+
+      <div style="text-align:center; margin-top:15px;">
+        <button class="btn-agregar" onclick="alert('Pago registrado ✔️')">
+          Confirmar pago
+        </button>
+      </div>
+    </section>
+    <script>
+      function mostrarTarjetas() { ocultarTodo(); document.getElementById('tarjetas-guardadas').style.display = 'block'; }
+      function mostrarMonedero() { ocultarTodo(); document.getElementById('monedero').style.display = 'block'; }
+      function mostrarTransferencia() { ocultarTodo(); document.getElementById('transferencia').style.display = 'block'; generarReferencia(); }
+      function mostrarEfectivo() { ocultarTodo(); document.getElementById('efectivo').style.display = 'block'; generarCodigoEfectivo(); }
+      function mostrarCheque() { ocultarTodo(); document.getElementById('cheque').style.display = 'block'; }
+      function mostrarCajero() { ocultarTodo(); document.getElementById('cajero').style.display = 'block'; }
+
+      function ocultarTodo() {
+        const secciones = [
+          'tarjetas-guardadas',
+          'monedero',
+          'transferencia',
+          'efectivo',
+          'cheque',
+          'cajero',
+          'formulario-tarjeta'
+        ];
+        secciones.forEach(id => document.getElementById(id).style.display = 'none');
+      }
+
+      function mostrarFormulario() {
+        ocultarTodo();
+        document.getElementById('formulario-tarjeta').style.display = 'block';
+      }
+
+      function cancelarFormulario() {
+        document.getElementById('formulario-tarjeta').style.display = 'none';
+      }
+
+      // Generar referencia de transferencia
+      function generarReferencia() {
+        const ref = 'FZA-' + Math.floor(Math.random() * 9000 + 1000);
+        document.getElementById('transferReference').textContent = ref;
+      }
+
+      // Generar código de pago en efectivo
+      function generarCodigoEfectivo() {
+        const codigo = 'FZA-EF-' + Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+        document.getElementById('cashReference').textContent = codigo;
+      }
+
+      // Selección de tienda
+      function selectStore(element, storeType) {
+        document.querySelectorAll('.store-option').forEach(store => {
+          store.classList.remove('selected');
+        });
+
+        element.classList.add('selected');
+
+        let commission = 0;
+        switch (storeType) {
+          case 'oxxo': commission = 10; break;
+          case 'seven': commission = 12; break;
+          case 'farmacia': commission = 8; break;
+          case 'soriana': commission = 15; break;
+        }
+
+        const total = 148 + commission;
+        document.getElementById('montoEfectivo').value =
+          `$${total}.00 MXN (incluye $${commission} comisión)`;
+      }
+
+      // Generar códigos al cargar la página
+      document.addEventListener('DOMContentLoaded', function () {
+        generarReferencia();
+        generarCodigoEfectivo();
+      });
+    </script>
+
+  </main>
+</body>
+</html>
